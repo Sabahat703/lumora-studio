@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumora Studio by Musa — Design. Brand. Elevate.</title>
+<meta name="description" content="Lumora Studio by Musa — social media management, web development and digital marketing for brands ready to grow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.png">
+<style>
+  :root{
+    --cream: #FBF6EF;
+    --cream-deep: #F2E9DD;
+    --navy: #232C3D;
+    --navy-soft: rgba(35,44,61,0.68);
+    --rose: #C68A76;
+    --rose-deep: #B87360;
+    --mauve: #8D7C8A;
+    --blush: #EEDCD1;
+    --line: rgba(35,44,61,0.14);
+    --shadow: 0 20px 50px -25px rgba(35,44,61,0.35);
+    --ease: cubic-bezier(.16,.84,.44,1);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--cream);
+    color:var(--navy);
+    font-family:'Jost', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  section{ position:relative; }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--navy);
+  }
+  .eyebrow{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.28em;
+    font-size:12px;
+    font-weight:600;
+    color:var(--rose-deep);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--rose);
+    flex-shrink:0;
+  }
+  .script{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    color:var(--rose-deep);
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 30px;
+    border-radius:999px;
+    font-family:'Jost',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .3s ease, color .3s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:var(--cream);
+  }
+  .btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px -12px rgba(35,44,61,0.45);
+  }
+  .btn-outline{
+    background:transparent;
+    color:var(--navy);
+    border-color:var(--line);
+  }
+  .btn-outline:hover{
+    border-color:var(--navy);
+    transform:translateY(-3px);
+  }
+  .btn-whatsapp{
+    background:var(--rose-deep);
+    color:#fff;
+  }
+  .btn-whatsapp:hover{
+    background:#A65E4C;
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px -12px rgba(184,115,96,0.55);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(251,246,239,0.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, box-shadow .4s ease;
+  }
+  header.scrolled{
+    border-color:var(--line);
+    box-shadow:0 10px 30px -20px rgba(35,44,61,0.3);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+  }
+  .brand img{ height:42px; width:auto; }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.05; }
+  .brand-text .name{
+    font-family:'Fraunces', serif;
+    font-size:16px;
+    letter-spacing:0.14em;
+    font-weight:600;
+  }
+  .brand-text .tag{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--rose-deep);
+  }
+  .nav-links{
+    display:flex; align-items:center; gap:40px;
+    font-size:14px;
+    letter-spacing:0.03em;
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--rose-deep);
+    transition:width .35s var(--ease);
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{ display:flex; align-items:center; gap:18px; }
+  .menu-toggle{
+    display:none;
+    flex-direction:column; gap:5px;
+    background:none; border:none; cursor:pointer;
+    padding:8px;
+  }
+  .menu-toggle span{
+    width:24px; height:2px; background:var(--navy);
+    transition:transform .3s ease, opacity .3s ease;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:170px 0 120px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5vw, 64px);
+    line-height:1.06;
+    margin-bottom:26px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--rose-deep);
+    font-weight:400;
+  }
+  .hero p.lede{
+    font-size:17px;
+    color:var(--navy-soft);
+    max-width:460px;
+    margin-bottom:38px;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:50px;}
+  .hero-meta{
+    display:flex; gap:36px;
+    padding-top:30px;
+    border-top:1px solid var(--line);
+    max-width:480px;
+  }
+  .hero-meta div{ display:flex; flex-direction:column; gap:4px; }
+  .hero-meta strong{ font-family:'Fraunces',serif; font-size:22px; font-weight:600; }
+  .hero-meta span{ font-size:12px; letter-spacing:0.05em; color:var(--navy-soft); text-transform:uppercase; }
+
+  .hero-art{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    aspect-ratio:1/1;
+  }
+  .orbit{
+    position:absolute; inset:0;
+    border:1px solid var(--line);
+    border-radius:50%;
+    animation:spin 40s linear infinite;
+  }
+  .orbit::after{
+    content:"";
+    position:absolute;
+    top:6%; right:10%;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--rose);
+  }
+  .orbit.o2{ inset:9%; animation-duration:60s; animation-direction:reverse; border-color:rgba(35,44,61,0.08);}
+  .orbit.o2::after{ display:none; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .hero-logo-wrap{
+    position:relative;
+    width:64%;
+    filter:drop-shadow(0 30px 40px rgba(35,44,61,0.18));
+    animation:float 7s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-14px); }
+  }
+  .hero-leaf{
+    position:absolute;
+    bottom:-6%; left:-8%;
+    width:36%;
+    opacity:0.9;
+  }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    background:var(--navy);
+    color:var(--cream);
+    padding:16px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .strip .track{
+    display:inline-flex;
+    gap:60px;
+    animation:marquee 26s linear infinite;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:15px;
+    letter-spacing:0.02em;
+  }
+  .strip .track span{ opacity:0.85; display:inline-flex; align-items:center; gap:60px; }
+  .strip .dot{ color:var(--rose); font-style:normal; }
+  @keyframes marquee{ to{ transform:translateX(-50%); } }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section{ padding:120px 0; }
+  .section.alt{ background:var(--cream-deep); }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:40px; margin-bottom:64px;
+    flex-wrap:wrap;
+  }
+  .section-head h2{ font-size:clamp(30px,4vw,44px); max-width:560px; }
+  .section-head p{ max-width:340px; color:var(--navy-soft); font-size:15px; padding-bottom:6px; }
+
+  /* ---------- SERVICES ---------- */
+  .services{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:24px;
+    overflow:hidden;
+  }
+  .service-card{
+    background:var(--cream);
+    padding:48px 38px 44px;
+    cursor:pointer;
+    position:relative;
+    transition:background .4s ease;
+    display:flex; flex-direction:column;
+  }
+  .service-card:hover{ background:var(--blush); }
+  .service-card .icon{
+    width:64px; height:64px;
+    margin-bottom:32px;
+    color:var(--rose-deep);
+    transition:transform .5s var(--ease);
+  }
+  .service-card:hover .icon{ transform:translateY(-4px) rotate(-3deg); }
+  .service-card h3{ font-size:23px; margin-bottom:14px; font-weight:500; }
+  .service-card p{ font-size:14.5px; color:var(--navy-soft); margin-bottom:28px; flex-grow:1; }
+  .service-card .go{
+    display:flex; align-items:center; gap:8px;
+    font-size:12.5px; text-transform:uppercase; letter-spacing:0.14em; font-weight:600;
+    color:var(--navy);
+  }
+  .service-card .go svg{ width:14px; height:14px; transition:transform .35s var(--ease); }
+  .service-card:hover .go svg{ transform:translateX(5px); }
+
+  /* ---------- PROCESS ---------- */
+  .process-list{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:48px;
+  }
+  .process-item{ position:relative; padding-top:26px; }
+  .process-item .num{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--rose-deep);
+    position:absolute; top:0; left:0;
+  }
+  .process-item h3{ font-size:21px; margin:10px 0 12px; }
+  .process-item p{ font-size:14.5px; color:var(--navy-soft); }
+  .process-item::before{
+    content:"";
+    display:block;
+    width:100%; height:1px;
+    background:var(--line);
+    margin-bottom:0;
+  }
+
+  /* ---------- VALUES STRIP ---------- */
+  .values{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+  }
+  .value{
+    display:flex; gap:18px; align-items:flex-start;
+  }
+  .value .mark{
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1px solid var(--rose);
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--rose-deep);
+  }
+  .value h4{ font-size:16px; font-weight:600; font-family:'Jost',sans-serif; margin-bottom:6px; letter-spacing:0.01em;}
+  .value p{ font-size:13.5px; color:var(--navy-soft); }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--navy);
+    color:var(--cream);
+    border-radius:32px;
+    padding:80px 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact::before{
+    content:"";
+    position:absolute;
+    width:520px; height:520px;
+    border:1px solid rgba(251,246,239,0.14);
+    border-radius:50%;
+    top:-220px; right:-160px;
+  }
+  .contact::after{
+    content:"";
+    position:absolute;
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--rose);
+    top:120px; right:120px;
+  }
+  .contact-inner{
+    position:relative; z-index:1;
+    max-width:640px;
+  }
+  .contact .eyebrow{ color:var(--rose); }
+  .contact h2{
+    color:var(--cream);
+    font-size:clamp(30px,4.4vw,48px);
+    margin-bottom:22px;
+  }
+  .contact p.lede{
+    color:rgba(251,246,239,0.7);
+    font-size:16px;
+    max-width:480px;
+    margin-bottom:44px;
+  }
+  .contact-actions{ display:flex; gap:18px; flex-wrap:wrap; margin-bottom:48px; }
+  .btn-cream{ background:var(--cream); color:var(--navy); }
+  .btn-cream:hover{ transform:translateY(-3px); box-shadow:0 16px 30px -12px rgba(0,0,0,0.4); }
+  .btn-line{ border:1px solid rgba(251,246,239,0.3); color:var(--cream); }
+  .btn-line:hover{ border-color:var(--cream); transform:translateY(-3px); }
+
+  .contact-details{
+    display:flex; gap:48px; flex-wrap:wrap;
+    padding-top:32px;
+    border-top:1px solid rgba(251,246,239,0.16);
+  }
+  .contact-details div{ display:flex; flex-direction:column; gap:6px; }
+  .contact-details span{ font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(251,246,239,0.5); }
+  .contact-details a{ font-family:'Fraunces',serif; font-size:17px; }
+  .contact-details a:hover{ color:var(--rose); }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:60px 0 40px; }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:20px;
+    padding-top:34px;
+    border-top:1px solid var(--line);
+  }
+  .foot-brand{ display:flex; align-items:center; gap:12px; }
+  .foot-brand img{ height:30px; }
+  .foot-brand span{ font-family:'Fraunces',serif; font-size:14px; letter-spacing:0.08em; }
+  .foot-links{ display:flex; gap:26px; font-size:13px; color:var(--navy-soft); }
+  .foot-links a:hover{ color:var(--rose-deep); }
+  .foot-copy{ font-size:12px; color:var(--navy-soft); }
+
+  /* reveal on scroll */
+  [data-reveal]{
+    opacity:0; transform:translateY(24px);
+    transition:opacity .9s var(--ease), transform .9s var(--ease);
+  }
+  [data-reveal].in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; max-width:340px; margin:0 auto; }
+    .hero{ padding:150px 0 80px; }
+    .services{ grid-template-columns:1fr; }
+    .process-list{ grid-template-columns:1fr; gap:36px; }
+    .values{ grid-template-columns:1fr; gap:28px; }
+    .contact{ padding:56px 26px; border-radius:22px; }
+    .nav-links{ display:none; }
+    .menu-toggle{ display:flex; }
+    .nav-cta .btn-outline{ display:none; }
+  }
+  @media (max-width: 900px){
+    header.open .nav-links{
+      display:flex; flex-direction:column;
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--cream);
+      padding:26px 32px 34px;
+      border-bottom:1px solid var(--line);
+      gap:22px;
+    }
+  }
+  @media (max-width: 560px){
+    .wrap{ padding:0 20px; }
+    .hero{ padding:140px 0 70px; }
+    .hero-meta{ gap:24px; }
+    .section{ padding:80px 0; }
+    .section-head{ margin-bottom:40px; }
+    .contact-details{ gap:28px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <a href="#top" class="brand">
+      <img src="logo (2).png" alt="Lumora Studio logo">
+      <div class="brand-text">
+        <span class="name">LUMORA STUDIO</span>
+        <span class="tag">by Musa</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">Studio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline">Contact Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div data-reveal>
+        <div class="eyebrow">Design &nbsp;·&nbsp; Brand &nbsp;·&nbsp; Elevate</div>
+        <h1>Your brand deserves<br> more than <em>a logo.</em></h1>
+        <p class="lede">Lumora Studio blends design, strategy and story to help small businesses grow — through social media management, web development and digital marketing built around your goals.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start a Project</a>
+          <a href="#services" class="btn btn-outline">See What We Do</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>3</strong><span>Core Services</span></div>
+          <div><strong>1:1</strong><span>Direct Collaboration</span></div>
+          <div><strong>100%</strong><span>Custom Work</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" data-reveal>
+        <div class="orbit"></div>
+        <div class="orbit o2"></div>
+        <img class="hero-logo-wrap" src="logo (2).png" alt="Lumora Studio by Musa">
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="strip">
+    <div class="track">
+      <span>Social Media Management <i class="dot">●</i> Web Development <i class="dot">●</i> Digital Marketing <i class="dot">●</i> Brand Identity <i class="dot">●</i></span>
+      <span>Social Media Management <i class="dot">●</i> Web Development <i class="dot">●</i> Digital Marketing <i class="dot">●</i> Brand Identity <i class="dot">●</i></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="eyebrow">Services</div>
+          <h2>Everything your brand needs to show up and stand out.</h2>
+        </div>
+        <p>Tap any service to reach out — we'll pick up the conversation on WhatsApp.</p>
+      </div>
+
+      <div class="services" data-reveal>
+
+        <div class="service-card" data-service="Social Media Management">
+          <svg class="icon" viewBox="0 0 64 64" fill="none">
+            <rect x="16" y="6" width="32" height="52" rx="8" stroke="currentColor" stroke-width="2"/>
+            <circle cx="32" cy="48" r="2.4" fill="currentColor"/>
+            <path d="M24 20h16M24 27h16M24 34h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="47" cy="16" r="7" fill="var(--cream)" stroke="currentColor" stroke-width="2"/>
+            <path d="M44.3 16l2 2 3.4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Social Media Management</h3>
+          <p>Content calendars, on-brand visuals and captions that turn followers into customers — planned, posted and tracked for you.</p>
+          <div class="go">Contact Now
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="service-card" data-service="Web Development">
+          <svg class="icon" viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="12" width="52" height="40" rx="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M6 22h52" stroke="currentColor" stroke-width="2"/>
+            <circle cx="13" cy="17" r="1.6" fill="currentColor"/>
+            <circle cx="19" cy="17" r="1.6" fill="currentColor"/>
+            <circle cx="25" cy="17" r="1.6" fill="currentColor"/>
+            <rect x="14" y="29" width="15" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M34 30h16M34 36h16M34 42h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h3>Web Development</h3>
+          <p>Fast, responsive websites built to look sharp on any screen and make it effortless for customers to reach you.</p>
+          <div class="go">Contact Now
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="service-card" data-service="Digital Marketing">
+          <svg class="icon" viewBox="0 0 64 64" fill="none">
+            <path d="M8 50V30M20 50V18M32 50V26M44 50V12M56 50V22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 30l12-12 12 8 12-14 12 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="56" cy="22" r="3" fill="currentColor"/>
+          </svg>
+          <h3>Digital Marketing</h3>
+          <p>Search, ads and email strategies focused on one thing: turning visibility into real, measurable growth.</p>
+          <div class="go">Contact Now
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section alt" id="process">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="eyebrow">Process</div>
+          <h2>A simple three-step path, start to launch.</h2>
+        </div>
+        <p>No jargon, no guesswork — just a clear plan we walk through together.</p>
+      </div>
+      <div class="process-list" data-reveal>
+        <div class="process-item">
+          <span class="num">01</span>
+          <h3>Discover</h3>
+          <p>We start with a conversation — your goals, your audience and what "elevated" looks like for your brand.</p>
+        </div>
+        <div class="process-item">
+          <span class="num">02</span>
+          <h3>Design</h3>
+          <p>We shape the strategy and visuals, from content plans to page layouts, and share drafts for your feedback.</p>
+        </div>
+        <div class="process-item">
+          <span class="num">03</span>
+          <h3>Deliver</h3>
+          <p>We launch, hand everything over cleanly, and stay close by for support as your brand grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / VALUES -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <div class="eyebrow">The Studio</div>
+          <h2>Small studio. Close collaboration. <span class="script">No templates.</span></h2>
+        </div>
+        <p>Lumora Studio by Musa works directly with each client — every project is built from scratch around the brand in front of us.</p>
+      </div>
+      <div class="values" data-reveal>
+        <div class="value">
+          <div class="mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <h4>Personal collaboration</h4>
+            <p>You work directly with the studio, start to finish — no account managers, no middlemen.</p>
+          </div>
+        </div>
+        <div class="value">
+          <div class="mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <h4>Built around your brand</h4>
+            <p>Every layout, post and page is designed specifically for you — not pulled from a template.</p>
+          </div>
+        </div>
+        <div class="value">
+          <div class="mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <h4>Support after launch</h4>
+            <p>The relationship doesn't end at delivery — we stay reachable as your brand keeps growing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact" data-reveal>
+        <div class="contact-inner">
+          <div class="eyebrow">Get In Touch</div>
+          <h2>Let's build something beautiful together.</h2>
+          <p class="lede">Tell us a little about your brand and what you're looking to elevate — social, web or marketing. We'll reply on WhatsApp shortly after.</p>
+          <div class="contact-actions">
+            <a href="#" id="whatsappBtn" class="btn btn-cream" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M16.02 3C9.4 3 4 8.38 4 15c0 2.26.62 4.38 1.7 6.2L4 29l7.98-1.66A11.9 11.9 0 0 0 16.02 27C22.64 27 28 21.62 28 15S22.64 3 16.02 3zm0 21.6c-2.02 0-3.9-.58-5.5-1.58l-.4-.24-4.36.9.94-4.26-.26-.42a9.5 9.5 0 0 1-1.5-5.1c0-5.28 4.3-9.58 9.6-9.58 5.28 0 9.58 4.3 9.58 9.6 0 5.28-4.3 9.58-9.6 9.58zm5.28-7.18c-.28-.14-1.68-.84-1.94-.92-.26-.1-.46-.14-.64.14-.2.28-.74.92-.9 1.1-.16.2-.34.22-.62.08-.28-.14-1.18-.44-2.26-1.4-.84-.74-1.4-1.66-1.56-1.94-.16-.28-.02-.44.12-.58.14-.14.28-.34.42-.5.14-.18.18-.28.28-.48.1-.2.04-.36-.02-.5-.06-.14-.64-1.54-.88-2.1-.24-.56-.46-.48-.64-.48h-.54c-.18 0-.48.06-.72.34-.24.28-.96.94-.96 2.28 0 1.34.98 2.64 1.12 2.82.14.18 1.92 2.94 4.66 4.12.66.28 1.16.46 1.56.58.66.2 1.26.18 1.74.1.52-.08 1.68-.68 1.92-1.34.24-.66.24-1.22.16-1.34-.06-.12-.24-.2-.5-.34z"/></svg>
+              Contact Now on WhatsApp
+            </a>
+            <a href="mailto:lumorastudio.musa@gmail.com" class="btn btn-line">Email Us</a>
+          </div>
+          <div class="contact-details">
+            <div>
+              <span>WhatsApp</span>
+              <a href="#" id="whatsappText" target="_blank" rel="noopener">+92 322 7111052</a>
+            </div>
+            <div>
+              <span>Email</span>
+              <a href="mailto:lumorastudio.musa@gmail.com">lumorastudio.musa@gmail.com</a>
+            </div>
+            <div>
+              <span>Based In</span>
+              <a href="#">Pakistan · Working Worldwide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="border-top:none; padding-top:0;">
+    <a href="#top" class="foot-brand">
+      <img src="logo (2).png" alt="Lumora Studio">
+      <span>LUMORA STUDIO <span class="script" style="font-size:12px;">by Musa</span></span>
+    </a>
+  </div>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="foot-copy" id="year">© 2026 Lumora Studio by Musa. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // WhatsApp link setup
+  const phone = "923227111052";
+  const message = "Hi, I saw your website Lumora Studio By Musa i want to know about {SMM,DIGITAL MARKETING AND SOCIAL MEDIA MARKITING } Provide Me all details !";
+  const waLink = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  document.getElementById('whatsappBtn').href = waLink;
+  document.getElementById('whatsappText').href = waLink;
+
+  // Service cards -> scroll to contact (like a "contact page"), then highlight WhatsApp button
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const service = card.getAttribute('data-service');
+      const msg = `Hi, I saw your website Lumora Studio By Musa i want to know about {SMM,DIGITAL MARKETING AND SOCIAL MEDIA MARKITING } Provide Me all details ! (${service})`;
+      const link = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('whatsappBtn').href = link;
+      document.getElementById('whatsappText').href = link;
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  menuToggle.addEventListener('click', () => {
+    header.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click', ()=> header.classList.remove('open'));
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=> io.observe(el));
+
+  // Footer year
+  document.getElementById('year').textContent = `© ${new Date().getFullYear()} Lumora Studio by Musa. All rights reserved.`;
+</script>
+
+</body>
+</html>
